@@ -191,10 +191,10 @@ function App() {
 
         <main>
           {/* HERO SECTION */}
-          <section ref={heroRef} className="relative min-h-screen w-full overflow-hidden flex flex-col justify-between pt-20 md:pt-24 pb-8 md:pb-10 px-4 md:px-12">
+          <section ref={heroRef} className="relative min-h-screen w-full overflow-hidden flex flex-col justify-between pt-16 md:pt-24 pb-8 md:pb-10 px-4 md:px-12">
 
             {/* Backdrop Crisp Stencil TAMO Wordmark Positioned Cleanly at top-[15%] md:top-[18%] */}
-            <div className="absolute top-[18%] md:top-[18%] inset-x-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden">
+            <div className="absolute top-[8%] md:top-[18%] inset-x-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden">
               <motion.div style={{ x: wordmarkX }} className="w-[100vw] px-2 md:px-4 opacity-95">
                 <img src="/assets/brand/tamo-wordmark.svg" alt="TAMO Backdrop" className="w-full h-auto text-[#0B0B0B]" />
               </motion.div>
@@ -267,10 +267,10 @@ function App() {
             </motion.div>
 
             {/* Top Info Metadata */}
-            <div className="z-20 flex justify-between items-start w-full max-w-7xl mx-auto font-mono text-xs tracking-[0.25em] text-[#0B0B0B]/70 mt-4">
-              <div>
+            <div className="z-20 flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto font-mono text-[10px] md:text-xs tracking-[0.25em] text-[#0B0B0B]/70 mt-4 md:mt-2 px-2">
+              <div className="mb-2 md:mb-0">
                 <span className="text-[#8B0D1A] font-bold">● MAPUTO — MOZAMBIQUE</span>
-                <span className="mx-3">/</span>
+                <span className="mx-2 md:mx-3">/</span>
                 <span>EST. 2026</span>
               </div>
               <div className="hidden md:block text-right">
@@ -279,25 +279,25 @@ function App() {
             </div>
 
             {/* Bottom Hero Content: Headline, CTA & Repositioned Look Switcher in Bottom-Right Corner */}
-            <div className="z-20 w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-end gap-8 mt-auto">
+            <div className="z-20 w-full max-w-7xl mx-auto flex flex-col justify-end gap-6 md:gap-8 mt-auto pb-4 md:pb-12">
               <div className="max-w-xl">
-                <div className="inline-block bg-[#8B0D1A] text-[#F5F2ED] px-3 py-1 font-mono text-xs font-bold tracking-[0.2em] uppercase mb-4 shadow-sm">
+                <div className="inline-block bg-[#8B0D1A] text-[#F5F2ED] px-3 py-1 font-mono text-[10px] font-bold tracking-[0.2em] uppercase mb-3 md:mb-4 shadow-sm">
                   {t.hero.badge}
                 </div>
-                <h1 className="text-5xl md:text-7xl font-display font-bold tracking-tight text-[#0B0B0B] leading-[0.95] mb-6">
+                <h1 className="text-5xl md:text-7xl font-display font-bold tracking-tight text-[#0B0B0B] leading-[0.9] mb-4 md:mb-6">
                   {t.hero.headline}
                 </h1>
-                <div className="flex flex-wrap items-center gap-2 md:gap-4">
+                <div className="grid grid-cols-2 gap-3 md:gap-4 md:flex md:flex-wrap md:items-center">
                   <a
                     href="#drop"
-                    className="px-6 md:px-8 py-3 md:py-4 bg-[#0B0B0B] text-[#F5F2ED] font-mono text-[10px] md:text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#8B0D1A] transition-all flex items-center gap-2 group shadow-md"
+                    className="px-4 md:px-8 py-3 md:py-4 bg-[#0B0B0B] text-[#F5F2ED] font-mono text-[10px] md:text-xs uppercase tracking-[0.1em] md:tracking-[0.2em] font-bold hover:bg-[#8B0D1A] transition-all flex items-center justify-center gap-1 md:gap-2 group shadow-md whitespace-nowrap"
                   >
                     <span>{t.hero.shop}</span>
                     <ArrowUpRight className="w-3 h-3 md:w-4 md:h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                   <a
                     href="#lookbook"
-                    className="px-6 md:px-8 py-3 md:py-4 border border-[#0B0B0B] text-[#0B0B0B] font-mono text-[10px] md:text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#0B0B0B] hover:text-[#F5F2ED] transition-all"
+                    className="px-4 md:px-8 py-3 md:py-4 border border-[#0B0B0B] text-[#0B0B0B] font-mono text-[10px] md:text-xs uppercase tracking-[0.1em] md:tracking-[0.2em] font-bold hover:bg-[#0B0B0B] hover:text-[#F5F2ED] transition-all whitespace-nowrap text-center"
                   >
                     {t.hero.lookbook}
                   </a>
@@ -305,7 +305,7 @@ function App() {
               </div>
 
               {/* Repositioned LOOK 01–05 Switcher Bar in bottom-right corner with Crimson Red active progress indicator */}
-              <div className="flex flex-col gap-2 bg-[#0B0B0B]/90 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-[#F5F2ED]/15 shadow-2xl">
+              <div className="flex flex-col gap-2 bg-[#0B0B0B]/90 backdrop-blur-md px-5 py-3 rounded-2xl border border-[#F5F2ED]/15 shadow-2xl self-start md:self-end md:mr-28">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-[11px] text-[#F5F2ED]/60 tracking-widest uppercase font-semibold">LOOK:</span>
@@ -669,7 +669,7 @@ function App() {
       </div>
 
       {/* FLOATING 3D SMARTPHONE WATER-DROP CONTACT BUBBLE */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+      <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 flex flex-col items-end">
         <AnimatePresence>
           {contactOpen && (
             <motion.div
@@ -726,7 +726,7 @@ function App() {
             borderRadius: { repeat: Infinity, duration: 6, ease: "easeInOut" },
             y: { repeat: Infinity, duration: 4, ease: "easeInOut" }
           }}
-          className="relative w-16 h-16 water-drop-bubble text-[#F5F2ED] flex items-center justify-center shadow-[0_12px_32px_rgba(11,11,11,0.35)] hover:scale-110 transition-transform cursor-pointer border border-[#F5F2ED]/30 overflow-hidden"
+          className="relative w-12 h-12 md:w-16 md:h-16 water-drop-bubble text-[#F5F2ED] flex items-center justify-center shadow-[0_12px_32px_rgba(11,11,11,0.35)] hover:scale-110 transition-transform cursor-pointer border border-[#F5F2ED]/30 overflow-hidden"
           title="Maputo Studio / WhatsApp"
         >
           {/* Inner top-left specular glass reflection highlight */}
