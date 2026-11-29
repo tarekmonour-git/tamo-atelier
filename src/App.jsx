@@ -149,13 +149,13 @@ function App() {
 
       <div className="bg-[#F5F2ED] text-[#0B0B0B] min-h-screen selection:bg-[#8B0D1A] selection:text-[#F5F2ED] relative bg-grid-pattern">
 
-        {/* NAVBAR */}
-        <header className="fixed top-0 left-0 w-full px-4 md:px-12 py-4 md:py-6 flex justify-between items-center z-50 mix-blend-difference text-[#F5F2ED]">
+        {/* 1. CLEAN FIXED NAVBAR (DESKTOP & MOBILE) */}
+        <header className="fixed top-0 inset-x-0 z-50 h-16 lg:h-20 bg-[#F5F2ED]/90 backdrop-blur-md border-b border-black/8 px-4 md:px-12 flex justify-between items-center text-[#0B0B0B]">
           <a href="#" className="flex items-center gap-3 group min-h-[44px] min-w-[44px]">
-            <img src="/assets/brand/tamo-wordmark.svg" alt="TAMO" className="h-5 md:h-6 w-auto" />
+            <img src="/assets/brand/tamo-wordmark.svg" alt="TAMO" className="h-5 lg:h-6 w-auto" />
           </a>
 
-          <nav className="hidden md:flex gap-10 font-mono text-xs tracking-[0.2em] uppercase font-semibold">
+          <nav className="hidden lg:flex gap-10 font-mono text-xs tracking-[0.2em] uppercase font-semibold">
             <a href="#drop" className="hover:text-[#8B0D1A] transition-colors">{t.nav.drop}</a>
             <a href="#manifesto" className="hover:text-[#8B0D1A] transition-colors">{t.nav.manifesto}</a>
             <a href="#craft" className="hover:text-[#8B0D1A] transition-colors">{t.nav.craft}</a>
@@ -163,17 +163,17 @@ function App() {
           </nav>
 
           <div className="flex items-center gap-2 md:gap-4">
-            {/* Bilingual Switcher EN | PT */}
-            <div className="flex border border-[#F5F2ED]/30 rounded-full overflow-hidden p-0.5 font-mono text-[11px] md:text-xs font-bold">
+            {/* Bilingual Switcher EN | PT with strict brand Crimson #8B0D1A */}
+            <div className="flex border border-black/15 rounded-full overflow-hidden p-0.5 font-mono text-[11px] md:text-xs font-bold bg-black/5">
               <button
                 onClick={() => setLang('en')}
-                className={`px-2.5 md:px-3 py-1.5 rounded-full transition-all min-h-[36px] min-w-[36px] flex items-center justify-center ${lang === 'en' ? 'bg-[#8B0D1A] text-[#F5F2ED]' : 'hover:text-[#8B0D1A]'}`}
+                className={`px-2.5 md:px-3 py-1.5 rounded-full transition-all min-h-[36px] min-w-[36px] flex items-center justify-center ${lang === 'en' ? 'bg-[#8B0D1A] text-[#F5F2ED]' : 'text-[#0B0B0B] hover:text-[#8B0D1A]'}`}
               >
                 EN
               </button>
               <button
                 onClick={() => setLang('pt')}
-                className={`px-2.5 md:px-3 py-1.5 rounded-full transition-all min-h-[36px] min-w-[36px] flex items-center justify-center ${lang === 'pt' ? 'bg-[#8B0D1A] text-[#F5F2ED]' : 'hover:text-[#8B0D1A]'}`}
+                className={`px-2.5 md:px-3 py-1.5 rounded-full transition-all min-h-[36px] min-w-[36px] flex items-center justify-center ${lang === 'pt' ? 'bg-[#8B0D1A] text-[#F5F2ED]' : 'text-[#0B0B0B] hover:text-[#8B0D1A]'}`}
               >
                 PT
               </button>
@@ -181,44 +181,49 @@ function App() {
 
             <button
               onClick={() => setCartOpen(true)}
-              className="flex items-center gap-2 md:gap-3 bg-[#0B0B0B] text-[#F5F2ED] px-4 md:px-5 py-2.5 rounded-full hover:bg-[#8B0D1A] transition-colors min-h-[44px]"
+              className="flex items-center gap-2 md:gap-3 bg-[#0B0B0B] text-[#F5F2ED] px-4 md:px-5 py-2.5 rounded-full hover:bg-[#8B0D1A] transition-colors min-h-[44px] whitespace-nowrap shrink-0 shadow-sm"
             >
               <ShoppingBag className="w-4 h-4" />
-              <span className="font-mono text-[11px] md:text-xs tracking-wider">BAG ({cartItems.length})</span>
+              <span className="font-mono text-[11px] md:text-xs tracking-wider whitespace-nowrap shrink-0">BAG ({cartItems.length})</span>
             </button>
           </div>
         </header>
 
         <main>
-          {/* HERO SECTION */}
-          <section ref={heroRef} className="relative min-h-screen w-full overflow-hidden flex flex-col justify-between pt-16 md:pt-24 pb-8 md:pb-10 px-4 md:px-12">
+          {/* 2. DESKTOP HERO (lg: >= 1024px) & 3. MOBILE HERO (< 1024px) */}
 
-            {/* Backdrop Crisp Stencil TAMO Wordmark Positioned Cleanly at top-[15%] md:top-[18%] */}
-            <div className="absolute top-[8%] md:top-[18%] inset-x-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden">
-              <motion.div style={{ x: wordmarkX }} className="w-[100vw] px-2 md:px-4 opacity-95">
-                <img src="/assets/brand/tamo-wordmark.svg" alt="TAMO Backdrop" className="w-full h-auto text-[#0B0B0B]" />
+          {/* DESKTOP HERO */}
+          <section ref={heroRef} className="hidden lg:flex min-h-screen pt-24 pb-10 px-10 xl:px-16 flex-col justify-between relative overflow-hidden">
+            {/* Zone A: Top Band - Normal Flow, z-20 */}
+            <div className="z-20 w-full flex justify-between items-center font-mono text-xs tracking-[0.25em] text-[#8B0D1A] font-semibold mb-4">
+              <div>• MAPUTO — MOZAMBIQUE / EST. 2026</div>
+              <div>COLLECTION 001</div>
+            </div>
+
+            {/* Zone B: Upper-Middle Backdrop - z-10 */}
+            <div className="absolute top-[22%] inset-x-0 flex items-center justify-center pointer-events-none select-none z-10 overflow-hidden">
+              <motion.div style={{ x: wordmarkX }} className="w-[100vw] px-6 opacity-95">
+                <img src="/assets/brand/tamo-wordmark.svg" alt="TAMO Backdrop" className="w-full max-h-[26vh] object-contain text-[#0B0B0B]" />
               </motion.div>
             </div>
 
-            {/* Taller, Commanding Hero Model Container with Unified Studio Lighting & Drop-Shadow & Ground Floor Shadow */}
+            {/* Center Model Cutout - z-20, pointer-events-none */}
             <motion.div
               style={{ y: modelY }}
-              className="absolute inset-0 z-10 flex items-end justify-center pointer-events-auto"
+              className="absolute inset-0 z-20 flex items-end justify-center pointer-events-none"
             >
               <motion.div
-                className="relative h-[72vh] sm:h-[80vh] md:h-[90vh] w-full max-w-5xl flex items-end justify-center touch-pan-y cursor-grab active:cursor-grabbing"
+                className="relative h-[80vh] max-h-[760px] w-full max-w-5xl flex items-end justify-center pointer-events-auto touch-pan-y cursor-grab active:cursor-grabbing"
                 drag="x"
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={0.2}
-                onDragEnd={(e, { offset, velocity }) => {
+                onDragEnd={(e, { offset }) => {
                   const swipe = offset.x;
                   if (swipe < -50) {
-                    // Swiped left -> next model
                     setDirection(1);
                     setActiveModel((prev) => (prev + 1) % tamoData.hero.models.length);
                     setIsAutoCycle(false);
                   } else if (swipe > 50) {
-                    // Swiped right -> previous model
                     setDirection(-1);
                     setActiveModel((prev) => (prev - 1 + tamoData.hero.models.length) % tamoData.hero.models.length);
                     setIsAutoCycle(false);
@@ -231,13 +236,7 @@ function App() {
                     src={tamoData.hero.models[activeModel]}
                     alt={`Model ${activeModel + 1}`}
                     custom={direction}
-                    initial={(dir) => ({
-                      opacity: 0,
-                      y: 24,
-                      x: dir * 18,
-                      scale: 0.97,
-                      filter: "blur(8px)"
-                    })}
+                    initial={(dir) => ({ opacity: 0, y: 24, x: dir * 18, scale: 0.97, filter: "blur(8px)" })}
                     animate={{
                       opacity: 1,
                       y: 0,
@@ -246,66 +245,44 @@ function App() {
                       filter: "blur(0px) contrast(1.06) saturate(0.84) brightness(0.98) sepia(0.07)",
                       transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] }
                     }}
-                    exit={(dir) => ({
-                      opacity: 0,
-                      y: -16,
-                      x: -dir * 18,
-                      scale: 1.03,
-                      filter: "blur(6px)",
-                      transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] }
-                    })}
-                    className="absolute bottom-0 h-full w-full object-contain object-bottom studio-hero-model drop-shadow-[0_18px_28px_rgba(11,11,11,0.16)] pointer-events-none select-none"
+                    exit={(dir) => ({ opacity: 0, y: -16, x: -dir * 18, scale: 1.03, filter: "blur(6px)", transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } })}
+                    className="absolute bottom-0 h-[80vh] max-h-[760px] w-auto object-contain object-bottom studio-hero-model drop-shadow-[0_18px_28px_rgba(11,11,11,0.16)] pointer-events-none select-none"
                   />
                 </AnimatePresence>
-
-                {/* Grounded Studio Floor Shadow directly beneath feet */}
-                <div className="absolute bottom-4 inset-x-1/4 h-12 studio-floor-shadow rounded-full blur-md pointer-events-none z-0"></div>
-
-                {/* Subtle bottom gradient fade into canvas */}
-                <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-[#F5F2ED] to-transparent pointer-events-none z-10"></div>
+                {/* Grounded Studio Floor Shadow */}
+                <div className="absolute bottom-2 inset-x-1/4 h-12 studio-floor-shadow rounded-full blur-md pointer-events-none z-0"></div>
               </motion.div>
             </motion.div>
 
-            {/* Top Info Metadata */}
-            <div className="z-20 flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto font-mono text-[10px] md:text-xs tracking-[0.25em] text-[#0B0B0B]/70 mt-4 md:mt-2 px-2">
-              <div className="mb-2 md:mb-0">
-                <span className="text-[#8B0D1A] font-bold">● MAPUTO — MOZAMBIQUE</span>
-                <span className="mx-2 md:mx-3">/</span>
-                <span>EST. 2026</span>
-              </div>
-              <div className="hidden md:block text-right">
-                <span>COLLECTION 001</span>
-              </div>
-            </div>
-
-            {/* Bottom Hero Content: Headline, CTA & Repositioned Look Switcher in Bottom-Right Corner */}
-            <div className="z-20 w-full max-w-7xl mx-auto flex flex-col justify-end gap-6 md:gap-8 mt-auto pb-4 md:pb-12">
-              <div className="max-w-xl">
-                <div className="inline-block bg-[#8B0D1A] text-[#F5F2ED] px-3 py-1 font-mono text-[10px] font-bold tracking-[0.2em] uppercase mb-3 md:mb-4 shadow-sm">
+            {/* Zone C: Bottom Row - Normal Flow, z-30 */}
+            <div className="z-30 mt-auto flex items-end justify-between gap-8 pt-6">
+              {/* Bottom-Left (max-w-[38%]) */}
+              <div className="max-w-[38%]">
+                <div className="inline-block bg-[#8B0D1A] text-[#F5F2ED] px-3 py-1 font-mono text-[10px] font-bold tracking-[0.2em] uppercase mb-4 shadow-sm">
                   {t.hero.badge}
                 </div>
-                <h1 className="text-5xl md:text-7xl font-display font-bold tracking-tight text-[#0B0B0B] leading-[0.9] mb-4 md:mb-6">
+                <h1 className="text-6xl xl:text-7xl font-display font-bold tracking-tight text-[#0B0B0B] leading-[0.9] mb-6">
                   {t.hero.headline}
                 </h1>
-                <div className="grid grid-cols-2 gap-3 md:gap-4 md:flex md:flex-wrap md:items-center">
+                <div className="flex items-center gap-4">
                   <a
                     href="#drop"
-                    className="px-4 md:px-8 py-3 md:py-4 bg-[#0B0B0B] text-[#F5F2ED] font-mono text-[10px] md:text-xs uppercase tracking-[0.1em] md:tracking-[0.2em] font-bold hover:bg-[#8B0D1A] transition-all flex items-center justify-center gap-1 md:gap-2 group shadow-md whitespace-nowrap"
+                    className="px-6 py-4 bg-[#0B0B0B] text-[#F5F2ED] font-mono text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#8B0D1A] transition-all flex items-center justify-center gap-2 group shadow-md whitespace-nowrap"
                   >
                     <span>{t.hero.shop}</span>
-                    <ArrowUpRight className="w-3 h-3 md:w-4 md:h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                   <a
                     href="#lookbook"
-                    className="px-4 md:px-8 py-3 md:py-4 border border-[#0B0B0B] text-[#0B0B0B] font-mono text-[10px] md:text-xs uppercase tracking-[0.1em] md:tracking-[0.2em] font-bold hover:bg-[#0B0B0B] hover:text-[#F5F2ED] transition-all whitespace-nowrap text-center"
+                    className="px-6 py-4 border border-[#0B0B0B] text-[#0B0B0B] font-mono text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#0B0B0B] hover:text-[#F5F2ED] transition-all whitespace-nowrap text-center"
                   >
                     {t.hero.lookbook}
                   </a>
                 </div>
               </div>
 
-              {/* Repositioned LOOK 01–05 Switcher Bar in bottom-right corner with Crimson Red active progress indicator */}
-              <div className="flex flex-col gap-2 bg-[#0B0B0B]/90 backdrop-blur-md px-5 py-3 rounded-2xl border border-[#F5F2ED]/15 shadow-2xl self-start md:self-end md:mr-28">
+              {/* Bottom-Right (mr-20, shifted cleanly left of contact bubble with >= 32px space) */}
+              <div className="mr-20 flex flex-col gap-2 bg-[#0B0B0B]/90 backdrop-blur-md px-5 py-3 rounded-2xl border border-[#F5F2ED]/15 shadow-2xl">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-[11px] text-[#F5F2ED]/60 tracking-widest uppercase font-semibold">LOOK:</span>
@@ -341,7 +318,6 @@ function App() {
                   ))}
                 </div>
 
-                {/* Crimson Red active progress bar */}
                 <div className="w-full bg-[#F5F2ED]/10 h-1 rounded-full overflow-hidden mt-1">
                   <motion.div
                     className="h-full bg-[#8B0D1A]"
@@ -352,7 +328,113 @@ function App() {
                 </div>
               </div>
             </div>
+          </section>
 
+          {/* MOBILE HERO (< 1024px) */}
+          <section className="flex flex-col lg:hidden pt-20 pb-10 px-5 gap-5">
+            {/* 1. Eyebrow */}
+            <div className="font-mono text-[11px] tracking-[0.18em] text-[#8B0D1A] font-semibold">
+              • MAPUTO — MOZAMBIQUE / EST. 2026
+            </div>
+
+            {/* 2. Wordmark */}
+            <div className="w-full">
+              <img src="/assets/brand/tamo-wordmark.svg" alt="TAMO" className="w-full h-auto block text-[#0B0B0B]" />
+            </div>
+
+            {/* 3. Unobstructed Model Stage */}
+            <div
+              className="relative w-full h-[360px] sm:h-[420px] flex items-end justify-center overflow-hidden bg-transparent touch-pan-y cursor-grab active:cursor-grabbing mt-2"
+              onTouchStart={(e) => {
+                // simple touch handling or framer motion drag
+              }}
+            >
+              <AnimatePresence mode="sync" custom={direction}>
+                <motion.img
+                  key={activeModel}
+                  src={tamoData.hero.models[activeModel]}
+                  alt={`Model ${activeModel + 1}`}
+                  custom={direction}
+                  initial={(dir) => ({ opacity: 0, y: 20, filter: "blur(6px)" })}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px) contrast(1.06) saturate(0.84) brightness(0.98) sepia(0.07)", transition: { duration: 0.5 } }}
+                  exit={(dir) => ({ opacity: 0, y: -10, filter: "blur(6px)", transition: { duration: 0.5 } })}
+                  className="absolute bottom-0 h-full w-full object-contain object-bottom studio-hero-model drop-shadow-[0_12px_24px_rgba(11,11,11,0.14)] pointer-events-none select-none"
+                />
+              </AnimatePresence>
+              <div className="absolute bottom-0 inset-x-1/4 h-8 studio-floor-shadow rounded-full blur-sm pointer-events-none"></div>
+            </div>
+
+            {/* 4. Look Switcher (Normal Flow) */}
+            <div className="w-full flex flex-col gap-2 bg-[#0B0B0B] text-[#F5F2ED] px-4 py-3 rounded-xl border border-white/10 shadow-lg">
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-[11px] text-white/60 tracking-widest uppercase font-semibold">LOOK:</span>
+                  <span className="font-mono text-xs text-[#8B0D1A] font-bold">0{activeModel + 1} / 0{tamoData.hero.models.length}</span>
+                </div>
+                <button
+                  onClick={() => setIsAutoCycle(!isAutoCycle)}
+                  className={`text-[10px] font-mono px-2 py-0.5 rounded border transition-colors ${
+                    isAutoCycle ? 'border-[#8B0D1A] text-[#8B0D1A] bg-[#8B0D1A]/10' : 'border-white/20 text-white/40 hover:text-white'
+                  }`}
+                >
+                  {isAutoCycle ? 'AUTO' : 'PAUSED'}
+                </button>
+              </div>
+
+              <div className="flex items-center justify-between font-mono text-xs">
+                {tamoData.hero.models.map((_, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => {
+                      setDirection(idx > activeModel ? 1 : -1);
+                      setActiveModel(idx);
+                      setIsAutoCycle(false);
+                    }}
+                    className={`px-3 py-1 rounded transition-all ${
+                      activeModel === idx
+                        ? 'bg-[#8B0D1A] text-[#F5F2ED] font-bold shadow'
+                        : 'text-white/60 hover:text-white bg-white/5'
+                    }`}
+                  >
+                    0{idx + 1}
+                  </button>
+                ))}
+              </div>
+
+              <div className="w-full bg-white/10 h-1 rounded-full overflow-hidden mt-1">
+                <motion.div
+                  className="h-full bg-[#8B0D1A]"
+                  initial={false}
+                  animate={{ width: `${((activeModel + 1) / tamoData.hero.models.length) * 100}%` }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </div>
+            </div>
+
+            {/* 5. Editorial Copy & Buttons (Normal Flow) */}
+            <div className="w-full flex flex-col pt-2">
+              <div className="inline-block bg-[#8B0D1A] text-[#F5F2ED] px-3 py-1 font-mono text-[10px] font-bold tracking-[0.2em] uppercase mb-3 self-start shadow-sm">
+                {t.hero.badge}
+              </div>
+              <h1 className="text-4xl font-display font-black tracking-tight text-[#0B0B0B] mb-5 leading-none">
+                {t.hero.headline}
+              </h1>
+              <div className="grid grid-cols-2 gap-3 w-full">
+                <a
+                  href="#drop"
+                  className="py-3.5 bg-[#0B0B0B] text-[#F5F2ED] font-mono text-xs uppercase tracking-widest font-semibold text-center hover:bg-[#8B0D1A] transition-all flex items-center justify-center gap-1.5 shadow-md whitespace-nowrap"
+                >
+                  <span>SHOP DROP 001</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="#lookbook"
+                  className="py-3.5 border border-[#0B0B0B] text-[#0B0B0B] font-mono text-xs uppercase tracking-widest font-semibold text-center hover:bg-[#0B0B0B] hover:text-[#F5F2ED] transition-all whitespace-nowrap"
+                >
+                  LOOKBOOK
+                </a>
+              </div>
+            </div>
           </section>
 
           {/* DARK MANIFESTO BAND */}
@@ -423,22 +505,28 @@ function App() {
                       </div>
                     </div>
 
-                    {/* Product Info with consistent fixed height min-h-[3.25rem] and line-clamp */}
-                    <div className="flex justify-between items-start gap-3 mb-3">
-                      <div className="min-h-[3.25rem] flex flex-col justify-between">
-                        <h3 className="font-display font-bold text-lg tracking-wide group-hover:text-[#8B0D1A] transition-colors line-clamp-2">
-                          {item.name}
-                        </h3>
-                        <p className="font-mono text-[11px] text-[#0B0B0B]/60 tracking-wider uppercase truncate">
-                          {item.subtitle}
-                        </p>
-                      </div>
-                      <div className="font-mono font-bold text-base text-[#8B0D1A] whitespace-nowrap">
-                        {item.price} <span className="text-[10px]">{tamoData.brand.currency}</span>
+                    {/* 4. PRODUCT CARD REDESIGN (Luxury Vertical Hierarchy) */}
+                    <div className="flex flex-col mb-4">
+                      {/* 1. Product Title */}
+                      <h3 className="font-display font-black text-lg sm:text-xl tracking-tight text-[#0B0B0B] leading-snug group-hover:text-[#8B0D1A] transition-colors">
+                        {item.name}
+                      </h3>
+                      {/* 2. Product Subtitle */}
+                      <p className="font-mono text-[11px] tracking-[0.16em] text-neutral-500 mt-1 uppercase">
+                        {item.subtitle}
+                      </p>
+                      {/* 3. Prominent Price Row on Own Dedicated Line */}
+                      <div className="mt-3 pt-3 border-t border-black/10 flex items-baseline gap-1.5">
+                        <span className="font-mono text-2xl sm:text-[26px] font-black tracking-tight text-[#8B0D1A]">
+                          {item.price.toLocaleString()}
+                        </span>
+                        <span className="font-mono text-xs font-bold tracking-[0.18em] text-[#0B0B0B]/70 uppercase">
+                          {tamoData.brand.currency}
+                        </span>
                       </div>
                     </div>
 
-                    {/* Anchored bottom row: Size Selector Pills & Add to Bag button */}
+                    {/* 4. Size Selector (S M L XL) + Full-Width ADD TO BAG button */}
                     <div className="mt-auto pt-3 border-t border-[#0B0B0B]/10 flex flex-col gap-3">
                       <div className="flex gap-1.5">
                         {item.sizes.map((size) => {
@@ -525,7 +613,7 @@ function App() {
             </div>
           </section>
 
-          {/* LOOKBOOK / EDITORIAL GALLERY (Tightly balanced edge-to-edge full-width asymmetric grid with zero blank gaps) */}
+          {/* LOOKBOOK / EDITORIAL GALLERY */}
           <section id="lookbook" className="py-28 px-6 md:px-12 max-w-7xl mx-auto">
             <div className="text-center max-w-3xl mx-auto mb-16">
               <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#8B0D1A] font-bold block mb-3">MAPUTO — MOZAMBIQUE</span>
@@ -534,7 +622,7 @@ function App() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[320px]">
-              {/* LOOK 01: Large featured span (col-span-12 md:col-span-8) */}
+              {/* LOOK 01 */}
               <div className="md:col-span-8 md:row-span-2 relative overflow-hidden group rounded-sm shadow-md bg-[#E8E4DD]">
                 <img
                   src={tamoData.drop001[3].images[0]}
@@ -573,7 +661,7 @@ function App() {
                 </div>
               </div>
 
-              {/* LOOK 04: Span 6 */}
+              {/* LOOK 04 */}
               <div className="md:col-span-6 md:row-span-1 relative overflow-hidden group rounded-sm shadow-md bg-[#E8E4DD]">
                 <img
                   src={tamoData.drop001[4].images[0]}
@@ -586,7 +674,7 @@ function App() {
                 </div>
               </div>
 
-              {/* LOOK 05: Span 6 */}
+              {/* LOOK 05 */}
               <div className="md:col-span-6 md:row-span-1 relative overflow-hidden group rounded-sm shadow-md bg-[#E8E4DD]">
                 <img
                   src={tamoData.drop001[11].images[0]}
@@ -668,8 +756,8 @@ function App() {
         </main>
       </div>
 
-      {/* FLOATING 3D SMARTPHONE WATER-DROP CONTACT BUBBLE */}
-      <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 flex flex-col items-end">
+      {/* 5. FLOATING WATER-DROP CONTACT BUBBLE */}
+      <div className="fixed bottom-4 right-4 lg:bottom-6 lg:right-6 z-40 flex flex-col items-end">
         <AnimatePresence>
           {contactOpen && (
             <motion.div
@@ -726,17 +814,13 @@ function App() {
             borderRadius: { repeat: Infinity, duration: 6, ease: "easeInOut" },
             y: { repeat: Infinity, duration: 4, ease: "easeInOut" }
           }}
-          className="relative w-12 h-12 md:w-16 md:h-16 water-drop-bubble text-[#F5F2ED] flex items-center justify-center shadow-[0_12px_32px_rgba(11,11,11,0.35)] hover:scale-110 transition-transform cursor-pointer border border-[#F5F2ED]/30 overflow-hidden"
+          className="relative w-12 h-12 lg:w-14 lg:h-14 water-drop-bubble text-[#F5F2ED] flex items-center justify-center shadow-[0_12px_32px_rgba(11,11,11,0.35)] hover:scale-110 transition-transform cursor-pointer border border-[#F5F2ED]/30 overflow-hidden"
           title="Maputo Studio / WhatsApp"
         >
-          {/* Inner top-left specular glass reflection highlight */}
           <div className="absolute top-1 left-2 w-5 h-2.5 bg-gradient-to-b from-white/60 to-transparent rounded-full rotate-[-30deg] pointer-events-none" />
-
-          {/* Subtle Crimson Pulse Dot */}
           <span className="absolute top-2.5 right-2.5 w-3 h-3 bg-[#8B0D1A] rounded-full border-2 border-[#0B0B0B] z-10">
             <span className="absolute inset-0 bg-[#8B0D1A] rounded-full animate-ping opacity-75" />
           </span>
-
           <MessageCircle className="w-6 h-6 text-[#F5F2ED] z-10" />
         </motion.button>
       </div>
@@ -760,7 +844,6 @@ function App() {
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
               className="relative bg-[#121212] text-[#F5F2ED] w-full max-w-5xl max-h-[90vh] overflow-hidden shadow-2xl z-10 grid grid-cols-1 md:grid-cols-2 border border-[#F5F2ED]/10 rounded-sm"
             >
-              {/* Close Button */}
               <button
                 onClick={() => setQuickViewProduct(null)}
                 className="absolute top-4 right-4 z-30 w-10 h-10 bg-[#0B0B0B] text-[#F5F2ED] flex items-center justify-center hover:bg-[#8B0D1A] transition-colors rounded-full border border-[#F5F2ED]/10"
@@ -768,7 +851,6 @@ function App() {
                 <X className="w-5 h-5" />
               </button>
 
-              {/* Product Image Section */}
               <div className="relative aspect-[4/5] md:aspect-auto bg-[#0B0B0B] overflow-hidden group">
                 <motion.img
                   src={quickViewProduct.images[activeImageIndices[quickViewProduct.id] || 0]}
@@ -778,7 +860,6 @@ function App() {
                   animate={{ filter: 'blur(0px)', opacity: 1 }}
                 />
 
-                {/* Secondary image thumbnails */}
                 {quickViewProduct.images.length > 1 && (
                   <div className="absolute bottom-6 left-6 flex gap-2 z-20">
                     {quickViewProduct.images.map((img, idx) => (
@@ -800,7 +881,6 @@ function App() {
                 </div>
               </div>
 
-              {/* Product Details Section */}
               <div className="p-8 md:p-12 flex flex-col overflow-y-auto custom-scrollbar">
                 <div className="mb-auto">
                   <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#8B0D1A] font-bold block mb-3">
@@ -810,7 +890,7 @@ function App() {
                     {quickViewProduct.name}
                   </h2>
                   <div className="font-mono text-2xl font-bold text-[#F5F2ED] mb-8 flex items-baseline gap-2">
-                    {quickViewProduct.price} <span className="text-xs text-[#F5F2ED]/50 tracking-widest">{tamoData.brand.currency}</span>
+                    {quickViewProduct.price.toLocaleString()} <span className="text-xs text-[#F5F2ED]/50 tracking-widest">{tamoData.brand.currency}</span>
                   </div>
 
                   <div className="space-y-6 mb-10">
@@ -833,7 +913,6 @@ function App() {
                     </div>
                   </div>
 
-                  {/* Size Selection */}
                   <div className="mb-10">
                     <div className="flex justify-between items-center mb-4">
                       <label className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5F2ED]/40 font-bold">
@@ -946,7 +1025,7 @@ function App() {
                     ) : (
                       <>
                         <ShoppingBag className="w-5 h-5" />
-                        <span>Add to Bag — {quickViewProduct.price} {tamoData.brand.currency}</span>
+                        <span>Add to Bag — {quickViewProduct.price.toLocaleString()} {tamoData.brand.currency}</span>
                       </>
                     )}
                   </button>
@@ -1010,7 +1089,7 @@ function App() {
                       <div className="flex-1">
                         <h4 className="font-display font-bold text-base">{item.name}</h4>
                         <p className="font-mono text-xs text-[#0B0B0B]/60 uppercase">{t.cart.size}: {item.selectedSize}</p>
-                        <p className="font-mono text-xs font-bold text-[#8B0D1A] mt-1">{item.price} {tamoData.brand.currency}</p>
+                        <p className="font-mono text-xs font-bold text-[#8B0D1A] mt-1">{item.price.toLocaleString()} {tamoData.brand.currency}</p>
                       </div>
                       <button
                         onClick={() => removeFromCart(item.cartId)}
@@ -1027,7 +1106,7 @@ function App() {
                 <div className="pt-6 border-t border-[#0B0B0B]/10">
                   <div className="flex justify-between items-center mb-6 font-mono">
                     <span className="text-xs uppercase tracking-widest text-[#0B0B0B]/60">{t.cart.subtotal}</span>
-                    <span className="font-bold text-xl text-[#8B0D1A]">{cartTotal} {tamoData.brand.currency}</span>
+                    <span className="font-bold text-xl text-[#8B0D1A]">{cartTotal.toLocaleString()} {tamoData.brand.currency}</span>
                   </div>
                   <button
                     onClick={openWhatsAppCheckout}
