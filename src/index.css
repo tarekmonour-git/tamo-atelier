@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --off-white: #F5F2ED;
+    --obsidian: #0B0B0B;
+    --crimson: #8B0D1A;
+  }
+
+  body {
+    background-color: var(--off-white);
+    color: var(--obsidian);
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0B0B;
+}
+::-webkit-scrollbar-thumb {
+  background: #8B0D1A;
+}
+
+/* Subtle grid overlay for architectural feel */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(11, 11, 11, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 11, 11, 0.05) 1px, transparent 1px);
+}
+
+.bg-grid-pattern-dark {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(245, 242, 237, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 242, 237, 0.05) 1px, transparent 1px);
+}
+
+/* Studio lighting and color grading filters for hero model cutouts */
+.studio-hero-model {
+  filter: contrast(1.06) saturate(0.84) brightness(0.98) sepia(0.07);
+}
+
+/* Realistic grounded studio floor shadow */
+.studio-floor-shadow {
+  background: radial-gradient(ellipse at center, rgba(11,11,11,0.38) 0%, rgba(11,11,11,0.12) 50%, transparent 75%);
+}
+
+/* Silky smooth water droplet color shifting animation */
+@keyframes waterDropShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.water-drop-bubble {
+  background: linear-gradient(135deg, #0B0B0B, #8B0D1A, #292725, #0B0B0B);
+  background-size: 300% 300%;
+  animation: waterDropShift 8s ease infinite;
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 120" fill="none">
+  
+  <rect x="0" y="0" width="124" height="22" fill="currentColor" />
+  <rect x="49" y="30" width="26" height="90" fill="currentColor" />
+
+  
+  <polygon points="194,0 222,0 278,120 250,120 208,28 166,120 138,120" fill="currentColor" />
+  <polygon points="184,98 252,98 260,120 175,120" fill="currentColor" />
+
+  
+  <polygon points="306,0 334,0 383,74 432,0 460,0 460,120 434,120 434,42 393,102 373,102 332,42 332,120 306,120" fill="currentColor" />
+
+  
+  <path d="M551 0H530C506 0 492 14 492 38V82C492 106 506 120 530 120H551V98H532C521 98 516 92 516 80V40C516 28 521 22 532 22H551V0Z" fill="currentColor" />
+  <path d="M561 0H582C606 0 620 14 620 38V82C620 106 606 120 582 120H561V98H580C591 98 596 92 596 80V40C596 28 591 22 580 22H561V0Z" fill="currentColor" />
+</svg>
