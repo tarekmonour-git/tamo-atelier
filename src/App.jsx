@@ -1,9 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { Preloader } from './components/Preloader';
+import CategoryDrawer from './components/CategoryDrawer';
 import { tamoData } from './data/tamoData';
+import { BRAND_CONFIG } from './config/brand';
 import Lenis from 'lenis';
-import { ShoppingBag, X, Plus, Minus, ArrowUpRight, ShieldCheck, Truck, RotateCcw, ChevronRight, MessageCircle } from 'lucide-react';
+import { ShoppingBag, X, Plus, Minus, ArrowUpRight, ShieldCheck, Truck, RotateCcw, ChevronRight, MessageCircle, LayoutGrid, Instagram, Facebook, Mail } from 'lucide-react';
 
 function App() {
   const [loading, setLoading] = useState(() => {
@@ -11,6 +13,7 @@ function App() {
   });
   const [lang, setLang] = useState('en');
   const [contactOpen, setContactOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeModel, setActiveModel] = useState(0);
   const [direction, setDirection] = useState(0);
   const [isAutoCycle, setIsAutoCycle] = useState(true);
@@ -19,8 +22,6 @@ function App() {
   const [quickViewProduct, setQuickViewProduct] = useState(null);
   const [selectedSizes, setSelectedSizes] = useState({});
   const [activeImageIndices, setActiveImageIndices] = useState({});
-  const [sizeUnit, setSizeUnit] = useState('cm');
-  const [showSizeGuide, setShowSizeGuide] = useState(false);
   const [addedFeedback, setAddedFeedback] = useState(false);
   const [filterCategory, setFilterCategory] = useState('all');
 
@@ -35,11 +36,12 @@ function App() {
 
   const t = tamoData.i18n[lang] || tamoData.i18n.en;
 
-// Compute category counts based on filtered products
-const teesCount = tamoData.drop001.filter(item => item.category === 'tees').length;
-const polosCount = tamoData.drop001.filter(item => item.category === 'polos').length;
-const pantsCount = tamoData.drop001.filter(item => item.category === 'pants').length;
-const setsCount = tamoData.drop001.filter(item => item.category === 'sets').length;
+  const categories = {
+    teesCount: tamoData.drop001.filter(item => item.category === 'tees').length,
+    polosCount: tamoData.drop001.filter(item => item.category === 'polos').length,
+    pantsCount: tamoData.drop001.filter(item => item.category === 'pants').length,
+    setsCount: tamoData.drop001.filter(item => item.category === 'sets').length,
+  };
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -59,7 +61,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
     };
   }, []);
 
-  // Preload Hero Images
   useEffect(() => {
     tamoData.hero.models.forEach((src) => {
       const img = new Image();
@@ -70,7 +71,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
     });
   }, []);
 
-  // Keyboard Navigation
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'ArrowLeft') {
@@ -89,7 +89,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeModel]);
 
-  // Hero model auto-cycle timer
   useEffect(() => {
     if (!isAutoCycle) return;
     const interval = setInterval(() => {
@@ -99,9 +98,8 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
     return () => clearInterval(interval);
   }, [isAutoCycle]);
 
-  // Body scroll lock
   useEffect(() => {
-    if (quickViewProduct || cartOpen) {
+    if (quickViewProduct || cartOpen || drawerOpen) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = 'unset';
@@ -109,7 +107,7 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
     return () => {
       document.body.style.overflow = 'unset';
     };
-  }, [quickViewProduct, cartOpen]);
+  }, [quickViewProduct, cartOpen, drawerOpen]);
 
   const addToCart = (product, size) => {
     const chosenSize = size || selectedSizes[product.id] || product.sizes[0];
@@ -138,7 +136,7 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
     const itemsList = cartItems.map(i => `• ${i.name} (${t.cart.size}: ${i.selectedSize}) - ${i.price} ${tamoData.brand.currency}`).join('\n');
     const header = lang === 'pt' ? '*NOVO PEDIDO TAMO STORE*' : '*NEW ORDER FROM TAMO STORE*';
     const message = `${header}\n\n${itemsList}\n\n*Total:* ${cartTotal} ${tamoData.brand.currency}\n\nMaputo Studio Delivery.`;
-    window.open(`https://wa.me/${tamoData.brand.whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank');
+    window.open(`https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank');
   };
 
   return (
@@ -154,13 +152,26 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
         )}
       </AnimatePresence>
 
+      <CategoryDrawer
+        isOpen={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        lang={lang}
+        categories={categories}
+        activeCategory={filterCategory}
+        onSelectCategory={setFilterCategory}
+      />
+
       <div className="bg-[#F5F2ED] text-[#0B0B0B] min-h-screen selection:bg-[#8B0D1A] selection:text-[#F5F2ED] relative bg-grid-pattern">
 
-        {/* 1. CLEAN FIXED NAVBAR (DESKTOP & MOBILE) */}
         <header className="fixed top-0 inset-x-0 z-50 h-16 lg:h-20 bg-[#F5F2ED]/90 backdrop-blur-md border-b border-black/8 px-3 sm:px-4 md:px-12 flex justify-between items-center gap-2 text-[#0B0B0B]">
-          <a href="#" className="flex items-center gap-3 group min-h-[44px] min-w-[44px]">
-            <img src="/assets/brand/tamo-wordmark.svg" alt="TAMO" className="h-5 lg:h-6 w-auto" />
-          </a>
+          <div className="flex items-center gap-4">
+            <button onClick={() => setDrawerOpen(true)} className="p-2 hover:bg-black/5 rounded-full">
+              <LayoutGrid className="w-5 h-5" />
+            </button>
+            <a href="#" className="flex items-center gap-3 group min-h-[44px] min-w-[44px]">
+              <img src="/assets/brand/tamo-wordmark.svg" alt="TAMO" className="h-5 lg:h-6 w-auto" />
+            </a>
+          </div>
 
           <nav className="hidden lg:flex gap-10 font-mono text-xs tracking-[0.2em] uppercase font-semibold">
             <a href="#drop" className="hover:text-[#8B0D1A] transition-colors">{t.nav.drop}</a>
@@ -170,7 +181,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
           </nav>
 
           <div className="flex items-center gap-2 md:gap-4">
-            {/* Bilingual Switcher EN | PT with strict brand Crimson #8B0D1A */}
             <div className="flex border border-black/15 rounded-full overflow-hidden p-0.5 font-mono text-[11px] md:text-xs font-bold bg-black/5">
               <button
                 onClick={() => setLang('en')}
@@ -197,24 +207,19 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
         </header>
 
         <main>
-          {/* 2. DESKTOP HERO (lg: >= 1024px) & 3. MOBILE HERO (< 1024px) */}
-
           {/* DESKTOP HERO */}
           <section ref={heroRef} className="hidden lg:flex min-h-screen pt-24 pb-10 px-10 xl:px-16 flex-col justify-between relative overflow-hidden">
-            {/* Zone A: Top Band - Normal Flow, z-20 */}
             <div className="z-20 w-full flex justify-between items-center font-mono text-xs tracking-[0.25em] text-[#8B0D1A] font-semibold mb-4">
               <div>• MAPUTO — MOZAMBIQUE / EST. 2026</div>
               <div>COLLECTION 001</div>
             </div>
 
-            {/* Zone B: Upper-Middle Backdrop - z-10 */}
             <div className="absolute top-[22%] inset-x-0 flex items-center justify-center pointer-events-none select-none z-10 overflow-hidden">
               <motion.div style={{ x: wordmarkX }} className="w-[100vw] px-6 opacity-95">
                 <img src="/assets/brand/tamo-wordmark.svg" alt="TAMO Backdrop" className="w-full max-h-[26vh] object-contain text-[#0B0B0B]" />
               </motion.div>
             </div>
 
-            {/* Center Model Cutout - z-20, pointer-events-none */}
             <motion.div
               style={{ y: modelY }}
               className="absolute inset-0 z-20 flex items-end justify-center pointer-events-none"
@@ -256,14 +261,11 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                     className="absolute bottom-0 h-[80vh] max-h-[760px] w-auto object-contain object-bottom studio-hero-model drop-shadow-[0_18px_28px_rgba(11,11,11,0.16)] pointer-events-none select-none"
                   />
                 </AnimatePresence>
-                {/* Grounded Studio Floor Shadow */}
                 <div className="absolute bottom-2 inset-x-1/4 h-12 studio-floor-shadow rounded-full blur-md pointer-events-none z-0"></div>
               </motion.div>
             </motion.div>
 
-            {/* Zone C: Bottom Row - Normal Flow, z-30 */}
             <div className="z-30 mt-auto flex items-end justify-between gap-8 pt-6">
-              {/* Bottom-Left (max-w-[38%]) */}
               <div className="max-w-[38%]">
                 <div className="inline-block bg-[#8B0D1A] text-[#F5F2ED] px-3 py-1 font-mono text-[10px] font-bold tracking-[0.2em] uppercase mb-4 shadow-sm">
                   {t.hero.badge}
@@ -288,7 +290,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                 </div>
               </div>
 
-              {/* Bottom-Right (mr-20, shifted cleanly left of contact bubble with >= 32px space) */}
               <div className="mr-20 flex flex-col gap-2 bg-[#0B0B0B]/90 backdrop-blur-md px-5 py-3 rounded-2xl border border-[#F5F2ED]/15 shadow-2xl">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-2">
@@ -337,25 +338,15 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
             </div>
           </section>
 
-          {/* MOBILE HERO (< 1024px) */}
+          {/* MOBILE HERO */}
           <section className="flex flex-col lg:hidden pt-20 pb-10 px-5 gap-5">
-            {/* 1. Eyebrow */}
             <div className="font-mono text-[10px] tracking-[0.14em] whitespace-nowrap text-[#8B0D1A] font-semibold">
               • MAPUTO — MOZAMBIQUE / EST. 2026
             </div>
-
-            {/* 2. Wordmark */}
             <div className="w-full">
               <img src="/assets/brand/tamo-wordmark.svg" alt="TAMO" className="w-full h-auto block text-[#0B0B0B]" />
             </div>
-
-            {/* 3. Unobstructed Model Stage */}
-            <div
-              className="relative w-full h-[360px] sm:h-[420px] flex items-end justify-center overflow-hidden bg-transparent touch-pan-y cursor-grab active:cursor-grabbing mt-2"
-              onTouchStart={(e) => {
-                // simple touch handling or framer motion drag
-              }}
-            >
+            <div className="relative w-full h-[360px] sm:h-[420px] flex items-end justify-center overflow-hidden bg-transparent touch-pan-y cursor-grab active:cursor-grabbing mt-2">
               <AnimatePresence mode="sync" custom={direction}>
                 <motion.img
                   key={activeModel}
@@ -370,8 +361,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
               </AnimatePresence>
               <div className="absolute bottom-0 inset-x-1/4 h-8 studio-floor-shadow rounded-full blur-sm pointer-events-none"></div>
             </div>
-
-            {/* 4. Look Switcher (Normal Flow) */}
             <div className="w-full flex flex-col gap-2 bg-[#0B0B0B] text-[#F5F2ED] px-4 py-3 rounded-xl border border-white/10 shadow-lg">
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-2">
@@ -387,7 +376,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                   {isAutoCycle ? 'AUTO' : 'PAUSED'}
                 </button>
               </div>
-
               <div className="flex items-center justify-between font-mono text-xs">
                 {tamoData.hero.models.map((_, idx) => (
                   <button
@@ -407,7 +395,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                   </button>
                 ))}
               </div>
-
               <div className="w-full bg-white/10 h-1 rounded-full overflow-hidden mt-1">
                 <motion.div
                   className="h-full bg-[#8B0D1A]"
@@ -417,8 +404,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                 />
               </div>
             </div>
-
-            {/* 5. Editorial Copy & Buttons (Normal Flow) */}
             <div className="w-full flex flex-col pt-2">
               <div className="inline-block bg-[#8B0D1A] text-[#F5F2ED] px-3 py-1 font-mono text-[10px] font-bold tracking-[0.2em] uppercase mb-3 self-start shadow-sm">
                 {t.hero.badge}
@@ -461,113 +446,31 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
           {/* DROP 001 GRID SECTION */}
           <section id="drop" className="py-28 px-6 md:px-12 max-w-7xl mx-auto">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 border-b border-[#0B0B0B]/10 pb-8">
-              <div>
-                <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#8B0D1A] font-bold block mb-2">Featured Release</span>
-                <h2 className="text-4xl md:text-6xl font-display font-bold tracking-tight">DROP 001 COLLECTION</h2>
+              <div className="flex items-center gap-4">
+                <button onClick={() => setDrawerOpen(true)} className="p-2 border border-[#0B0B0B]/20 hover:bg-[#8B0D1A] hover:text-[#F5F2ED] transition-all">
+                  <LayoutGrid className="w-5 h-5" />
+                </button>
+                <div>
+                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#8B0D1A] font-bold block mb-2">Featured Release</span>
+                  <h2 className="text-4xl md:text-6xl font-display font-bold tracking-tight">DROP 001 COLLECTION</h2>
+                </div>
               </div>
               <p className="font-mono text-xs uppercase tracking-widest text-[#0B0B0B]/60 mt-4 md:mt-0">
                 {tamoData.drop001.length} Items / {t.drop.count}
               </p>
             </div>
 
-            {/* Bilingual Category Filter Bar */}
-            <div className="mb-6 sm:mb-8">
-              <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 pb-2 sm:border-b sm:border-[#0B0B0B]/20">
-                {/* English tabs */}
-                <div className="flex flex-col sm:flex-1">
-                  <p className="text-[9px] font-mono uppercase tracking-widest text-[#8B0D1A] font-bold sm:mb-2 sm:pr-2">EN</p>
-                  <div>
-                    <button
-                      className={filterCategory === 'all' || !filterCategory
-                        ? 'flex-1 rounded bg-transparent border border-[#0B0B0B]/20 text-[9px] font-mono text-[#0B0B0B] uppercase tracking-widest hover:bg-[#8B0D1A] hover:text-[#F5F2ED] transition-all'
-                        : 'flex-1 rounded bg-[#8B0D1A] text-[#F5F2ED] text-[9px] font-mono uppercase tracking-widest'}
-                      onClick={() => setFilterCategory('all')}
-                    >
-                      ALL {tamoData.drop001.length > 0 ? `(${tamoData.drop001.length})` : ''}
-                    </button>
-                    <button
-                      className={filterCategory === 'tees'
-                        ? 'flex-1 rounded bg-[#8B0D1A] text-[#F5F2ED] text-[9px] font-mono uppercase tracking-widest'
-                        : 'flex-1 rounded bg-transparent border border-[#0B0B0B]/20 text-[9px] font-mono text-[#0B0B0B] uppercase tracking-widest hover:bg-[#8B0D1A] hover:text-[#F5F2ED] transition-all'}
-                      onClick={() => setFilterCategory('tees')}
-                    >
-                      T-SHIRTS {teesCount > 0 ? `(${teesCount})` : ''}
-                    </button>
-                    <button
-                      className={filterCategory === 'polos'
-                        ? 'flex-1 rounded bg-[#8B0D1A] text-[#F5F2ED] text-[9px] font-mono uppercase tracking-widest'
-                        : 'flex-1 rounded bg-transparent border border-[#0B0B0B]/20 text-[9px] font-mono text-[#0B0B0B] uppercase tracking-widest hover:bg-[#8B0D1A] hover:text-[#F5F2ED] transition-all'}
-                      onClick={() => setFilterCategory('polos')}
-                    >
-                      POLOS & SHIRTS {polosCount > 0 ? `(${polosCount})` : ''}
-                    </button>
-                    <button
-                      className={filterCategory === 'pants'
-                        ? 'flex-1 rounded bg-[#8B0D1A] text-[#F5F2ED] text-[9px] font-mono uppercase tracking-widest'
-                        : 'flex-1 rounded bg-transparent border border-[#0B0B0B]/20 text-[9px] font-mono text-[#0B0B0B] uppercase tracking-widest hover:bg-[#8B0D1A] hover:text-[#F5F2ED] transition-all'}
-                      onClick={() => setFilterCategory('pants')}
-                    >
-                      PANTS & CARGOS {pantsCount > 0 ? `(${pantsCount})` : ''}
-                    </button>
-                    <button
-                      className={filterCategory === 'sets'
-                        ? 'flex-1 rounded bg-[#8B0D1A] text-[#F5F2ED] text-[9px] font-mono uppercase tracking-widest'
-                        : 'flex-1 rounded bg-transparent border border-[#0B0B0B]/20 text-[9px] font-mono text-[#0B0B0B] uppercase tracking-widest hover:bg-[#8B0D1A] hover:text-[#F5F2ED] transition-all'}
-                      onClick={() => setFilterCategory('sets')}
-                    >
-                      CO-ORD SETS {setsCount > 0 ? `(${setsCount})` : ''}
-                    </button>
-                  </div>
-                </div>
-
-                {/* Portuguese tabs */}
-                <div className="flex flex-col sm:flex sm:ml-6 sm:pt-1">
-                  <p className="text-[9px] font-mono uppercase tracking-widest text-[#8B0D1A] font-bold sm:mb-2 sm:pr-2">PT</p>
-                  <div>
-                    <button
-                      className={filterCategory === 'all' || !filterCategory
-                        ? 'flex-1 rounded bg-transparent border border-[#0B0B0B]/20 text-[9px] font-mono text-[#0B0B0B] uppercase tracking-widest hover:bg-[#8B0D1A] hover:text-[#F5F2ED] transition-all'
-                        : 'flex-1 rounded bg-[#8B0D1A] text-[#F5F2ED] text-[9px] font-mono uppercase tracking-widest'}
-                      onClick={() => setFilterCategory('all')}
-                    >
-                      TODOS {tamoData.drop001.length > 0 ? `(${tamoData.drop001.length})` : ''}
-                    </button>
-                    <button
-                      className={filterCategory === 'tees'
-                        ? 'flex-1 rounded bg-[#8B0D1A] text-[#F5F2ED] text-[9px] font-mono uppercase tracking-widest'
-                        : 'flex-1 rounded bg-transparent border border-[#0B0B0B]/20 text-[9px] font-mono text-[#0B0B0B] uppercase tracking-widest hover:bg-[#8B0D1A] hover:text-[#F5F2ED] transition-all'}
-                      onClick={() => setFilterCategory('tees')}
-                    >
-                      CAMISETAS {teesCount > 0 ? `(${teesCount})` : ''}
-                    </button>
-                    <button
-                      className={filterCategory === 'polos'
-                        ? 'flex-1 rounded bg-[#8B0D1A] text-[#F5F2ED] text-[9px] font-mono uppercase tracking-widest'
-                        : 'flex-1 rounded bg-transparent border border-[#0B0B0B]/20 text-[9px] font-mono text-[#0B0B0B] uppercase tracking-widest hover:bg-[#8B0D1A] hover:text-[#F5F2ED] transition-all'}
-                      onClick={() => setFilterCategory('polos')}
-                    >
-                      POLOS & CAMISAS {polosCount > 0 ? `(${polosCount})` : ''}
-                    </button>
-                    <button
-                      className={filterCategory === 'pants'
-                        ? 'flex-1 rounded bg-[#8B0D1A] text-[#F5F2ED] text-[9px] font-mono uppercase tracking-widest'
-                        : 'flex-1 rounded bg-transparent border border-[#0B0B0B]/20 text-[9px] font-mono text-[#0B0B0B] uppercase tracking-widest hover:bg-[#8B0D1A] hover:text-[#F5F2ED] transition-all'}
-                      onClick={() => setFilterCategory('pants')}
-                    >
-                      CALÇAS & CARGOS {pantsCount > 0 ? `(${pantsCount})` : ''}
-                    </button>
-                    <button
-                      className={filterCategory === 'sets'
-                        ? 'flex-1 rounded bg-[#8B0D1A] text-[#F5F2ED] text-[9px] font-mono uppercase tracking-widest'
-                        : 'flex-1 rounded bg-transparent border border-[#0B0B0B]/20 text-[9px] font-mono text-[#0B0B0B] uppercase tracking-widest hover:bg-[#8B0D1A] hover:text-[#F5F2ED] transition-all'}
-                      onClick={() => setFilterCategory('sets')}
-                    >
-                      CONJUNTOS {setsCount > 0 ? `(${setsCount})` : ''}
-                    </button>
-                  </div>
-                </div>
+            {/* Active Status Bar */}
+            {filterCategory !== 'all' && (
+              <div className="mb-8 flex items-center gap-4 bg-[#8B0D1A]/5 p-4 border-l-4 border-[#8B0D1A]">
+                <span className="font-mono text-xs uppercase tracking-widest text-[#0B0B0B] font-bold">
+                  SHOWING: {filterCategory.toUpperCase()} ({tamoData.drop001.filter(i => i.category === filterCategory).length})
+                </span>
+                <button onClick={() => setFilterCategory('all')} className="flex items-center gap-1 font-mono text-[10px] text-[#8B0D1A] hover:underline">
+                  RESET <X className="w-3 h-3" />
+                </button>
               </div>
-            </div>
+            )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {tamoData.drop001
@@ -576,7 +479,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                 const activeImgIdx = activeImageIndices[item.id] || 0;
                 return (
                   <div key={item.id} className="group h-full flex flex-col bg-white/40 border border-[#0B0B0B]/10 p-4 transition-all hover:border-[#0B0B0B]/30 hover:shadow-xl">
-                    {/* Product Image Card */}
                     <div
                       onClick={() => setQuickViewProduct(item)}
                       className="relative aspect-[3/4] bg-[#E8E4DD] mb-5 overflow-hidden cursor-pointer shadow-sm group-hover:shadow-md transition-all duration-500"
@@ -586,8 +488,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                         alt={item.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
-
-                      {/* Secondary image dots */}
                       {item.images.length > 1 && (
                         <div className="absolute top-4 left-4 flex gap-1.5 z-10">
                           {item.images.map((_, idx) => (
@@ -602,28 +502,22 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                           ))}
                         </div>
                       )}
-
                       <div className="absolute top-4 right-4 bg-[#0B0B0B] text-[#F5F2ED] font-mono text-[10px] tracking-widest uppercase px-2.5 py-1">
                         {item.id} / {tamoData.drop001.length}
                       </div>
-
                       <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex justify-between items-center text-white">
                         <span className="font-mono text-xs tracking-widest uppercase">Quick View</span>
                         <ArrowUpRight className="w-4 h-4" />
                       </div>
                     </div>
 
-                    {/* 4. PRODUCT CARD REDESIGN (Luxury Vertical Hierarchy) */}
                     <div className="flex flex-col mb-4">
-                      {/* 1. Product Title */}
                       <h3 className="font-display font-black text-lg sm:text-xl tracking-tight text-[#0B0B0B] leading-snug group-hover:text-[#8B0D1A] transition-colors">
                         {item.name}
                       </h3>
-                      {/* 2. Product Subtitle */}
                       <p className="font-mono text-[11px] tracking-[0.16em] text-neutral-500 mt-1 uppercase">
                         {item.subtitle}
                       </p>
-                      {/* 3. Prominent Price Row on Own Dedicated Line */}
                       <div className="mt-3 pt-3 border-t border-black/10 flex items-baseline gap-1.5">
                         <span className="font-mono text-2xl sm:text-[26px] font-black tracking-tight text-[#8B0D1A]">
                           {item.price.toLocaleString()}
@@ -634,7 +528,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                       </div>
                     </div>
 
-                    {/* 4. Size Selector (S M L XL) + Full-Width ADD TO BAG button */}
                     <div className="mt-auto pt-3 border-t border-[#0B0B0B]/10 flex flex-col gap-3">
                       <div className="flex gap-1.5">
                         {item.sizes.map((size) => {
@@ -730,7 +623,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[320px]">
-              {/* LOOK 01 */}
               <div className="md:col-span-8 md:row-span-2 relative overflow-hidden group rounded-sm shadow-md bg-[#E8E4DD]">
                 <img
                   src={tamoData.drop001[3].images[0]}
@@ -743,7 +635,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                 </div>
               </div>
 
-              {/* LOOK 02 */}
               <div className="md:col-span-4 md:row-span-1 relative overflow-hidden group rounded-sm shadow-md bg-[#E8E4DD]">
                 <img
                   src={tamoData.drop001[1].images[0]}
@@ -756,7 +647,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                 </div>
               </div>
 
-              {/* LOOK 03 */}
               <div className="md:col-span-4 md:row-span-1 relative overflow-hidden group rounded-sm shadow-md bg-[#E8E4DD]">
                 <img
                   src={tamoData.drop001[2].images[0]}
@@ -769,7 +659,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                 </div>
               </div>
 
-              {/* LOOK 04 */}
               <div className="md:col-span-6 md:row-span-1 relative overflow-hidden group rounded-sm shadow-md bg-[#E8E4DD]">
                 <img
                   src={tamoData.drop001[4].images[0]}
@@ -782,7 +671,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                 </div>
               </div>
 
-              {/* LOOK 05 */}
               <div className="md:col-span-6 md:row-span-1 relative overflow-hidden group rounded-sm shadow-md bg-[#E8E4DD]">
                 <img
                   src={tamoData.drop001[11].images[0]}
@@ -797,7 +685,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
             </div>
           </section>
 
-          {/* OVERSIZED FOOTER */}
           <footer className="bg-[#0B0B0B] text-[#F5F2ED] py-28 px-6 md:px-12 relative overflow-hidden">
             <div className="max-w-7xl mx-auto">
               <div className="w-full mb-12 select-none px-4 opacity-95">
@@ -819,8 +706,14 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                     Maputo, Mozambique.<br/>
                     Architectural streetwear engineered for the modern urban landscape.
                   </p>
+                  <div className="flex gap-4 mt-6">
+                    <a href={BRAND_CONFIG.socials.instagram} target="_blank" rel="noreferrer" className="text-[#F5F2ED]/60 hover:text-[#8B0D1A] transition-colors"><Instagram className="w-5 h-5" /></a>
+                    <a href={BRAND_CONFIG.socials.facebook} target="_blank" rel="noreferrer" className="text-[#F5F2ED]/60 hover:text-[#8B0D1A] transition-colors"><Facebook className="w-5 h-5" /></a>
+                    <a href={BRAND_CONFIG.socials.tiktok} target="_blank" rel="noreferrer" className="text-[#F5F2ED]/60 hover:text-[#8B0D1A] transition-colors"><svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.548.495c-3.969 0-7.183 2.94-7.183 6.57 0 6.406 8.701 11.307 11.886 14.627.878.92 1.06 2.17.42 2.98-.17.23-.37.35-.57.35-.27 0-.55-.19-.57-.51-.16-2.16-.57-5.41-1.07-8.57-.15-.87-.39-2.01-.07-2.55.48-.82 1.36-1.33 2.27-1.48 1.48-.26 3.06-.56 4.59-.56 1.53 0 3.11.3 4.59.56.9.15 1.78.66 2.27 1.48.32.54.08 1.68-.07 2.55-.5 3.16-.91 6.41-1.07 8.57-.02.32-.3.51-.57.51-.2 0-.4-.12-.57-.35-.64-.81-.46-2.06.42-2.98C19.119 18.373 27.82 13.471 27.82 7.065c0-3.63-3.214-6.57-7.272-6.57zm-2.37 3.77c-1.734 0-3.42.89-3.53 2.045h1.98c.09-.61.36-1.07.85-1.07 1.07 0 1.29 1.06 1.29 2.34 0 1.735-.94 2.23-2.3 2.23-.69 0-2.73-.75-3.07-1.72h-2.35c.22 1.11 1.32 1.87 3.68 1.87 3.747 0 5.69-2.47 5.69-6.34 0-3.18-1.773-4.66-3.98-4.66z"/></svg></a>
+                    <a href={`mailto:${BRAND_CONFIG.email}`} className="text-[#F5F2ED]/60 hover:text-[#8B0D1A] transition-colors"><Mail className="w-5 h-5" /></a>
+                    <a href={`https://wa.me/${BRAND_CONFIG.whatsappNumber}`} target="_blank" rel="noreferrer" className="text-[#F5F2ED]/60 hover:text-[#8B0D1A] transition-colors"><MessageCircle className="w-5 h-5" /></a>
+                  </div>
                 </div>
-
                 <div>
                   <div className="font-bold uppercase tracking-widest mb-4">{t.footer.nav}</div>
                   <ul className="space-y-2 text-[#F5F2ED]/60">
@@ -830,15 +723,13 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                     <li><a href="#lookbook" className="hover:text-[#F5F2ED]">{t.nav.lookbook}</a></li>
                   </ul>
                 </div>
-
                 <div>
                   <div className="font-bold uppercase tracking-widest mb-4">{t.footer.contact}</div>
                   <p className="text-[#F5F2ED]/60 mb-2">WhatsApp Orders:</p>
-                  <a href={`https://wa.me/${tamoData.brand.whatsappNumber}`} target="_blank" rel="noreferrer" className="text-sm font-bold text-[#F5F2ED] hover:text-[#8B0D1A]">
-                    {tamoData.brand.whatsappNumber}
+                  <a href={`https://wa.me/${BRAND_CONFIG.whatsappNumber}`} target="_blank" rel="noreferrer" className="text-sm font-bold text-[#F5F2ED] hover:text-[#8B0D1A]">
+                    {BRAND_CONFIG.whatsappNumber}
                   </a>
                 </div>
-
                 <div>
                   <div className="font-bold uppercase tracking-widest mb-4">{t.footer.newsletter}</div>
                   <div className="flex border-b border-[#F5F2ED]/40 pb-2">
@@ -851,7 +742,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                   </div>
                 </div>
               </div>
-
               <div className="mt-20 pt-8 border-t border-[#F5F2ED]/10 flex flex-col md:flex-row justify-between items-center text-[10px] font-mono text-[#F5F2ED]/40 tracking-widest">
                 <div>{t.footer.rights}</div>
                 <div className="mt-4 md:mt-0 flex gap-6">
@@ -864,7 +754,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
         </main>
       </div>
 
-      {/* 5. FLOATING WATER-DROP CONTACT BUBBLE */}
       <div className="fixed bottom-4 right-4 lg:bottom-6 lg:right-6 z-40 flex flex-col items-end">
         <AnimatePresence>
           {contactOpen && (
@@ -883,20 +772,17 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                   <X className="w-4 h-4" />
                 </button>
               </div>
-
               <p className="text-[#F5F2ED]/70 font-sans text-xs mb-4">
                 {lang === 'pt'
                   ? 'Atendimento directo via WhatsApp do Estúdio TAMO em Maputo.'
                   : 'Direct WhatsApp support from TAMO Studio Maputo.'}
               </p>
-
               <div className="mb-4 text-[11px] text-[#F5F2ED]/60">
                 <span className="block font-bold text-[#F5F2ED]">{t.contact.hours}:</span>
                 <span>{tamoData.brand.studioHours}</span>
               </div>
-
               <a
-                href={`https://wa.me/${tamoData.brand.whatsappNumber}`}
+                href={`https://wa.me/${BRAND_CONFIG.whatsappNumber}`}
                 target="_blank"
                 rel="noreferrer"
                 className="w-full py-3 bg-[#8B0D1A] text-[#F5F2ED] flex items-center justify-center gap-2 font-bold uppercase tracking-wider hover:bg-white hover:text-[#0B0B0B] transition-colors rounded-lg shadow-md"
@@ -907,7 +793,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
             </motion.div>
           )}
         </AnimatePresence>
-
         <motion.button
           onClick={() => setContactOpen(!contactOpen)}
           animate={{
@@ -933,7 +818,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
         </motion.button>
       </div>
 
-      {/* QUICK VIEW MODAL */}
       <AnimatePresence>
         {quickViewProduct && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-0 sm:p-6">
@@ -944,7 +828,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
               onClick={() => setQuickViewProduct(null)}
               className="absolute inset-0 bg-black/80 backdrop-blur-md"
             />
-
             <motion.div
               initial={{ scale: 0.9, opacity: 0, y: 30 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
@@ -952,14 +835,12 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
               className="relative w-full max-w-4xl h-[92dvh] sm:h-auto sm:max-h-[90dvh] bg-[#121212] text-[#F5F2ED] rounded-t-2xl sm:rounded-2xl flex flex-col lg:grid lg:grid-cols-2 overflow-hidden"
             >
-              {/* Mobile: sticky close button at top-right */}
               <button
                 onClick={() => setQuickViewProduct(null)}
                 className="absolute top-3 right-3 z-30 w-10 h-10 bg-[#0B0B0B] text-[#F5F2ED] flex items-center justify-center hover:bg-[#8B0D1A] transition-colors rounded-full border border-[#F5F2ED]/10"
               >
                 <X className="w-5 h-5" />
               </button>
-
               <div className="relative w-full md:aspect-auto bg-[#0B0B0B] overflow-hidden group">
                 <motion.img
                   src={quickViewProduct.images[activeImageIndices[quickViewProduct.id] || 0]}
@@ -968,7 +849,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                   initial={{ filter: 'blur(10px)', opacity: 0 }}
                   animate={{ filter: 'blur(0px)', opacity: 1 }}
                 />
-
                 {quickViewProduct.images.length > 1 && (
                   <div className="absolute bottom-6 left-6 flex gap-2 z-20">
                     {quickViewProduct.images.map((img, idx) => (
@@ -984,13 +864,10 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                     ))}
                   </div>
                 )}
-
                 <div className="absolute top-6 left-6 bg-[#8B0D1A] text-white font-mono text-[10px] tracking-[0.2em] uppercase px-3 py-1 font-bold">
                   {t.hero.badge}
                 </div>
               </div>
-
-              {/* Mobile: single scrollable column; Desktop: 2-column grid */}
               <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain -webkit-overflow-scrolling: touch px-4 pb-6 sm:p-8">
                 <div className="mb-auto">
                   <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#8B0D1A] font-bold block mb-3">
@@ -1002,7 +879,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                   <div className="font-mono text-xl font-bold text-[#F5F2ED] mb-4 flex items-baseline gap-2">
                     {quickViewProduct.price.toLocaleString()} <span className="text-xs text-[#F5F2ED]/50 tracking-widest">{tamoData.brand.currency}</span>
                   </div>
-
                   <div className="space-y-4 mb-6">
                     <div>
                       <h4 className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#F5F2ED]/40 font-bold mb-2">Description</h4>
@@ -1010,7 +886,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                         {quickViewProduct.details}
                       </p>
                     </div>
-
                     <div className="grid grid-cols-2 gap-3">
                       <div className="border border-[#F5F2ED]/10 p-2 rounded-sm bg-white/5">
                         <span className="block font-mono text-[8px] uppercase tracking-widest text-[#F5F2ED]/30 mb-1">Textile</span>
@@ -1023,8 +898,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                     </div>
                   </div>
                 </div>
-
-                {/* Sticky bottom action bar on mobile */}
                 <div className="shrink-0 border-t border-white/10 bg-[#121212] p-4 flex items-center gap-3">
                   <div className="flex items-center gap-2 text-sm">
                     <span className="font-mono text-[#8B0D1A] uppercase tracking-widest">Size:</span>
@@ -1045,7 +918,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
         )}
       </AnimatePresence>
 
-      {/* CART SLIDE-OUT DRAWER */}
       <AnimatePresence>
         {cartOpen && (
           <>
@@ -1072,7 +944,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                   <X className="w-5 h-5" />
                 </button>
               </div>
-
               <div className="flex-1 overflow-y-auto py-6 space-y-4">
                 {cartItems.length === 0 ? (
                   <div className="text-center py-20">
@@ -1105,7 +976,6 @@ const setsCount = tamoData.drop001.filter(item => item.category === 'sets').leng
                   ))
                 )}
               </div>
-
               {cartItems.length > 0 && (
                 <div className="pt-6 border-t border-[#0B0B0B]/10">
                   <div className="flex justify-between items-center mb-6 font-mono">
