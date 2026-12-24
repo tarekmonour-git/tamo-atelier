@@ -11,6 +11,8 @@
     "rollup": "npm:@rollup/wasm-node"
   },
   "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.3.1",
+    "@fontsource/hanken-grotesk": "^5.3.1",
     "@studio-freight/lenis": "^1.0.42",
     "clsx": "^2.1.1",
     "framer-motion": "^12.4.7",

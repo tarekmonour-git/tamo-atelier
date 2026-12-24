@@ -1,8 +1,6 @@
 /**
  * TAMO BRAND CONFIGURATION
- *
- * Centralized place for social links, contact numbers, and brand metadata.
- * Update these values to reflect live business info.
+ * Social links, contact details and brand metadata live here.
  */
 
 export const BRAND_CONFIG = {
@@ -18,12 +16,7 @@ export const BRAND_CONFIG = {
     tiktok: 'https://tiktok.com/@tamoatelier'
   },
 
-  location: 'MAPUTO // MOZAMBIQUE',
-
-  studioHours: {
-    en: 'Mon–Sat 09:00–18:00',
-    pt: 'Seg–Sáb 09:00–18:00'
-  }
+  currency: 'MZN'
 };
 
 export const hasWhatsApp = /^\d{8,15}$/.test(BRAND_CONFIG.whatsappNumber);

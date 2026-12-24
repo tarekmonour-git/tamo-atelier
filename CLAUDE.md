@@ -1,26 +1,20 @@
-# TAMO Store - Project Rules
+# TAMO Atelier - Project Rules
 
-## Brand Identity & Palette
-- **Obsidian**: `#0B0B0B` (Primary background, dark elements)
-- **Crimson**: `#8B0D1A` (Primary accent, CTA, highlights)
-- **Off-White**: `#F5F2ED` (Primary text, light backgrounds)
-- **Grid Pattern**: Always use the custom grid pattern for section backgrounds.
+## Brand
+- TAMO is a fashion and lifestyle house born in Maputo, Mozambique. Clothing first (Collection 001: polos, tees, trousers, sets); footwear, watches, sunglasses, wallets/bags, jewellery and skincare later.
+- Hero motif: the TAMO wordmark as windows onto falling jacaranda blossoms (Maputo's jacaranda avenues). Keep it the one bold element; everything else stays quiet.
+- No borrowed imagery: no model photos or product photos from other stores. Use the drawn garments in `components/Garment.jsx` until TAMO's own photography exists (add `photos` to a product in `data/catalog.js`).
 
-## Product Strategy
-- **Location**: Maputo, Mozambique.
-- **Vibe**: Tropical streetwear, brutalist architectural precision.
-- **Strict Rule**: NO winter items (no hoodies, jackets, coats, beanies).
-- **Categories**: Heavyweight Tees, Polos & Shirts, Cargos & Trousers, Co-ord Sets.
+## Palette (low saturation reads as premium)
+- Haze `#EAE8EE` background · Ink `#1C1B26` text and dark sections · Jacaranda `#6B5C8C` actions · Limestone `#D8D3CA` product grounds · Brass `#957650` small details only.
+- Defined as Tailwind theme tokens in `src/index.css` (`bg-haze`, `text-ink`, `bg-jacaranda`, ...).
 
-## Technical Standards
-- **Modularization**: Keep `src/App.jsx` lean. Create separate components in `src/components/` and configurations in `src/config/`.
-- **Bilingual (EN/PT)**: Always support both languages. NEVER render both at the same time; strictly render only the active language based on the `lang` state.
-- **Mobile Modals**: Must use `h-[92dvh]`, `overflow-y-auto`, and have a sticky bottom CTA.
-- **Framer Motion**: Use for all smooth transitions, drawers, and modal entries.
-- **Responsiveness**:
-  - Desktop Hero: `lg` and above.
-  - Mobile Hero: Below `lg`.
-  - Product Card: Vertical price layout.
+## Type
+- Display: Bodoni Moda (self-hosted via @fontsource). Text: Hanken Grotesk. Sentence case; no all-caps labels.
 
-## Configuration
-- Brand social links and contact info should be managed in `src/config/brand.js`.
+## Technical standards
+- Keep `src/App.jsx` lean; sections live in `src/components/`, copy in `src/i18n/copy.js`, products in `src/data/catalog.js`, contact details in `src/config/brand.js`.
+- Bilingual PT/EN: Portuguese is the default; render only the active language.
+- Mobile modals: `h-[92dvh]`, scrollable body, sticky bottom CTA. Tap targets at least 44px.
+- Framer Motion for drawers, sheets and state changes; respect `prefers-reduced-motion`.
+- Checkout goes to WhatsApp when `whatsappNumber` is set, otherwise to email.
