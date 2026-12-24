@@ -9,12 +9,12 @@ export const Preloader = ({ onComplete }) => {
       setCounter((prev) => {
         if (prev >= 100) {
           clearInterval(timer);
-          setTimeout(onComplete, 200);
+          setTimeout(onComplete, 100);
           return 100;
         }
-        return prev + 2;
+        return prev + 10;
       });
-    }, 25);
+    }, 30);
     return () => clearInterval(timer);
   }, [onComplete]);
 
@@ -48,7 +48,7 @@ export const Preloader = ({ onComplete }) => {
       </div>
 
       <div className="flex justify-between items-end text-xs tracking-widest text-[#F5F2ED]/40 font-mono">
-        <span>INITIALIZING SYSTEM</span>
+        <span>MAPUTO STUDIO</span>
         <span>EST. 2026</span>
       </div>
     </motion.div>

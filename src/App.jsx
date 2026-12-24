@@ -3,7 +3,7 @@ import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import { Preloader } from './components/Preloader';
 import CategoryDrawer from './components/CategoryDrawer';
 import { tamoData } from './data/tamoData';
-import { BRAND_CONFIG } from './config/brand';
+import { BRAND_CONFIG, hasWhatsApp, contactHref } from './config/brand';
 import Lenis from 'lenis';
 import { ShoppingBag, X, Plus, Minus, ArrowUpRight, ShieldCheck, Truck, RotateCcw, ChevronRight, MessageCircle, LayoutGrid, Instagram, Facebook, Mail } from 'lucide-react';
 
@@ -11,7 +11,7 @@ function App() {
   const [loading, setLoading] = useState(() => {
     return !sessionStorage.getItem('tamo_visited');
   });
-  const [lang, setLang] = useState('en');
+  const [lang, setLang] = useState('pt');
   const [contactOpen, setContactOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeModel, setActiveModel] = useState(0);
@@ -136,7 +136,12 @@ function App() {
     const itemsList = cartItems.map(i => `• ${i.name} (${t.cart.size}: ${i.selectedSize}) - ${i.price} ${tamoData.brand.currency}`).join('\n');
     const header = lang === 'pt' ? '*NOVO PEDIDO TAMO STORE*' : '*NEW ORDER FROM TAMO STORE*';
     const message = `${header}\n\n${itemsList}\n\n*Total:* ${cartTotal} ${tamoData.brand.currency}\n\nMaputo Studio Delivery.`;
-    window.open(`https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank');
+    if (hasWhatsApp) {
+      window.open(`https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank');
+    } else {
+      const subject = lang === 'pt' ? 'Novo pedido TAMO' : 'New TAMO order';
+      window.location.href = `mailto:${BRAND_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.replace(/\*/g, ''))}`;
+    }
   };
 
   return (
@@ -503,7 +508,7 @@ function App() {
                         </div>
                       )}
                       <div className="absolute top-4 right-4 bg-[#0B0B0B] text-[#F5F2ED] font-mono text-[10px] tracking-widest uppercase px-2.5 py-1">
-                        {item.id} / {tamoData.drop001.length}
+                        {String(tamoData.drop001.indexOf(item) + 1).padStart(2, '0')} / {String(tamoData.drop001.length).padStart(2, '0')}
                       </div>
                       <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex justify-between items-center text-white">
                         <span className="font-mono text-xs tracking-widest uppercase">Quick View</span>
@@ -673,13 +678,13 @@ function App() {
 
               <div className="md:col-span-6 md:row-span-1 relative overflow-hidden group rounded-sm shadow-md bg-[#E8E4DD]">
                 <img
-                  src={tamoData.drop001[11].images[0]}
+                  src={tamoData.drop001[tamoData.drop001.length - 1].images[0]}
                   alt="Look 05"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6 text-white">
                   <span className="font-mono text-xs uppercase tracking-widest text-[#8B0D1A] font-bold">LOOK 05</span>
-                  <h3 className="font-display font-bold text-xl">{tamoData.drop001[11].name}</h3>
+                  <h3 className="font-display font-bold text-xl">{tamoData.drop001[tamoData.drop001.length - 1].name}</h3>
                 </div>
               </div>
             </div>
@@ -711,7 +716,7 @@ function App() {
                     <a href={BRAND_CONFIG.socials.facebook} target="_blank" rel="noreferrer" className="text-[#F5F2ED]/60 hover:text-[#8B0D1A] transition-colors"><Facebook className="w-5 h-5" /></a>
                     <a href={BRAND_CONFIG.socials.tiktok} target="_blank" rel="noreferrer" className="text-[#F5F2ED]/60 hover:text-[#8B0D1A] transition-colors"><svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.548.495c-3.969 0-7.183 2.94-7.183 6.57 0 6.406 8.701 11.307 11.886 14.627.878.92 1.06 2.17.42 2.98-.17.23-.37.35-.57.35-.27 0-.55-.19-.57-.51-.16-2.16-.57-5.41-1.07-8.57-.15-.87-.39-2.01-.07-2.55.48-.82 1.36-1.33 2.27-1.48 1.48-.26 3.06-.56 4.59-.56 1.53 0 3.11.3 4.59.56.9.15 1.78.66 2.27 1.48.32.54.08 1.68-.07 2.55-.5 3.16-.91 6.41-1.07 8.57-.02.32-.3.51-.57.51-.2 0-.4-.12-.57-.35-.64-.81-.46-2.06.42-2.98C19.119 18.373 27.82 13.471 27.82 7.065c0-3.63-3.214-6.57-7.272-6.57zm-2.37 3.77c-1.734 0-3.42.89-3.53 2.045h1.98c.09-.61.36-1.07.85-1.07 1.07 0 1.29 1.06 1.29 2.34 0 1.735-.94 2.23-2.3 2.23-.69 0-2.73-.75-3.07-1.72h-2.35c.22 1.11 1.32 1.87 3.68 1.87 3.747 0 5.69-2.47 5.69-6.34 0-3.18-1.773-4.66-3.98-4.66z"/></svg></a>
                     <a href={`mailto:${BRAND_CONFIG.email}`} className="text-[#F5F2ED]/60 hover:text-[#8B0D1A] transition-colors"><Mail className="w-5 h-5" /></a>
-                    <a href={`https://wa.me/${BRAND_CONFIG.whatsappNumber}`} target="_blank" rel="noreferrer" className="text-[#F5F2ED]/60 hover:text-[#8B0D1A] transition-colors"><MessageCircle className="w-5 h-5" /></a>
+                    <a href={contactHref} target="_blank" rel="noreferrer" className="text-[#F5F2ED]/60 hover:text-[#8B0D1A] transition-colors"><MessageCircle className="w-5 h-5" /></a>
                   </div>
                 </div>
                 <div>
@@ -725,9 +730,9 @@ function App() {
                 </div>
                 <div>
                   <div className="font-bold uppercase tracking-widest mb-4">{t.footer.contact}</div>
-                  <p className="text-[#F5F2ED]/60 mb-2">WhatsApp Orders:</p>
-                  <a href={`https://wa.me/${BRAND_CONFIG.whatsappNumber}`} target="_blank" rel="noreferrer" className="text-sm font-bold text-[#F5F2ED] hover:text-[#8B0D1A]">
-                    {BRAND_CONFIG.whatsappNumber}
+                  <p className="text-[#F5F2ED]/60 mb-2">{hasWhatsApp ? (lang === 'pt' ? 'Encomendas WhatsApp:' : 'WhatsApp Orders:') : (lang === 'pt' ? 'Encomendas por email:' : 'Orders by email:')}</p>
+                  <a href={contactHref} target="_blank" rel="noreferrer" className="text-sm font-bold text-[#F5F2ED] hover:text-[#8B0D1A]">
+                    {hasWhatsApp ? `+${BRAND_CONFIG.whatsappNumber}` : BRAND_CONFIG.email}
                   </a>
                 </div>
                 <div>
@@ -774,15 +779,15 @@ function App() {
               </div>
               <p className="text-[#F5F2ED]/70 font-sans text-xs mb-4">
                 {lang === 'pt'
-                  ? 'Atendimento directo via WhatsApp do Estúdio TAMO em Maputo.'
-                  : 'Direct WhatsApp support from TAMO Studio Maputo.'}
+                  ? (hasWhatsApp ? 'Atendimento directo via WhatsApp do Estúdio TAMO em Maputo.' : 'Atendimento directo por email do Estúdio TAMO.')
+                  : (hasWhatsApp ? 'Direct WhatsApp support from TAMO Studio Maputo.' : 'Direct email support from TAMO Studio.')}
               </p>
               <div className="mb-4 text-[11px] text-[#F5F2ED]/60">
                 <span className="block font-bold text-[#F5F2ED]">{t.contact.hours}:</span>
                 <span>{tamoData.brand.studioHours}</span>
               </div>
               <a
-                href={`https://wa.me/${BRAND_CONFIG.whatsappNumber}`}
+                href={contactHref}
                 target="_blank"
                 rel="noreferrer"
                 className="w-full py-3 bg-[#8B0D1A] text-[#F5F2ED] flex items-center justify-center gap-2 font-bold uppercase tracking-wider hover:bg-white hover:text-[#0B0B0B] transition-colors rounded-lg shadow-md"
@@ -986,7 +991,7 @@ function App() {
                     onClick={openWhatsAppCheckout}
                     className="w-full py-4 bg-[#8B0D1A] text-[#F5F2ED] font-mono text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#0B0B0B] transition-colors flex items-center justify-center gap-2 shadow-lg"
                   >
-                    <span>{t.cart.checkout}</span>
+                    <span>{hasWhatsApp ? t.cart.checkout : (lang === 'pt' ? 'Encomendar por Email' : 'Order by Email')}</span>
                     <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
